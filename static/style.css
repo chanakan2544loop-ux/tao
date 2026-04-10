@@ -1,0 +1,41 @@
+:root {
+  --bg1: #f4fbff;
+  --bg2: #eefaf8;
+  --bg3: #fff7fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(125, 211, 252, 0.22) 0, rgba(125, 211, 252, 0.22) 12%, transparent 13%),
+    radial-gradient(circle at 85% 14%, rgba(191, 219, 254, 0.24) 0, rgba(191, 219, 254, 0.24) 11%, transparent 12%),
+    radial-gradient(circle at 20% 82%, rgba(186, 230, 253, 0.2) 0, rgba(186, 230, 253, 0.2) 10%, transparent 11%),
+    radial-gradient(circle at 78% 78%, rgba(224, 231, 255, 0.18) 0, rgba(224, 231, 255, 0.18) 10%, transparent 11%),
+    linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+  background-attachment: fixed;
+}
+
+.sea-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(255,255,255,0.65) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 75px 75px, rgba(255,255,255,0.55) 0 1.5px, transparent 2px),
+    linear-gradient(115deg, transparent 0 47%, rgba(255,255,255,0.25) 48%, transparent 49%),
+    linear-gradient(65deg, transparent 0 47%, rgba(255,255,255,0.2) 48%, transparent 49%);
+  background-size: 100px 100px, 120px 120px, 180px 180px, 180px 180px;
+  mix-blend-mode: screen;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.25);
+}

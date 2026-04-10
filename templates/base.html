@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Sarakham Lead From" }}</title>
+  <meta name="description" content="เว็บไซต์บันทึกข้อมูลลูกค้าสไตล์พอร์ตโฟลิโอสำหรับ Sarakham Lead From">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: '0 12px 40px rgba(15, 23, 42, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  {% if ga_id %}
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ ga_id }}');
+  </script>
+  {% else %}
+  <!-- Google Analytics: วาง Measurement ID ที่ตัวแปร GA_MEASUREMENT_ID -->
+  {% endif %}
+
+  {% if fb_pixel_id %}
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{ fb_pixel_id }}');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id={{ fb_pixel_id }}&ev=PageView&noscript=1"
+  /></noscript>
+  {% else %}
+  <!-- Facebook Pixel: วาง Pixel ID ที่ตัวแปร FACEBOOK_PIXEL_ID -->
+  {% endif %}
+</head>
+<body class="min-h-screen text-slate-800">
+  <div class="sea-bg"></div>
+
+  <nav class="sticky top-0 z-30 backdrop-blur-xl bg-white/60 border-b border-white/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between">
+        <a href="{{ url_for('home') }}" class="font-semibold tracking-tight text-slate-900">
+          Sarakham <span class="text-sky-600">Lead From</span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="{{ url_for('home') }}#form" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-sky-500 text-white hover:bg-sky-600 transition shadow-soft">
+            บันทึกลูกค้า
+          </a>
+          <a href="{{ url_for('admin_root') }}" class="inline-flex px-4 py-2 rounded-full bg-white/80 border border-slate-200 hover:bg-white transition">
+            หลังบ้าน
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+          <div class="space-y-3">
+            {% for category, message in messages %}
+              <div class="rounded-2xl px-4 py-3 shadow-soft border {{ 'bg-emerald-50 border-emerald-200 text-emerald-900' if category == 'success' else 'bg-rose-50 border-rose-200 text-rose-900' }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t border-white/40 bg-white/40 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <p>© {{ 2026 }} Sarakham Lead From</p>
+      <p>ระบบเก็บข้อมูลลูกค้า • รองรับมือถือ • พร้อมใช้งานจริง</p>
+    </div>
+  </footer>
+</body>
+</html>

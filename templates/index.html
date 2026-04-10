@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% set title = "Sarakham Lead From" %}
+{% block content %}
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/70 border border-white/70 px-4 py-2 text-sm text-sky-700 shadow-soft">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          ระบบบันทึกข้อมูลลูกค้าแบบพอร์ตโฟลิโอ
+        </div>
+
+        <h1 class="mt-6 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          Sarakham Lead From
+          <span class="block text-sky-600">เก็บลีดได้สวย ใช้งานง่าย และพร้อมยิงแอด</span>
+        </h1>
+
+        <p class="mt-5 text-lg text-slate-600 max-w-xl">
+          เว็บไซต์โทน pastel พื้นหลังลายทะเลแบบนุ่มนวล รองรับมือถือ มีฟอร์มเก็บลูกค้า และมีระบบหลังบ้านสำหรับดูข้อมูลแบบปลอดภัย
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#form" class="px-6 py-3 rounded-full bg-sky-500 text-white hover:bg-sky-600 transition shadow-soft font-medium">
+            เริ่มบันทึกข้อมูล
+          </a>
+          <a href="{{ url_for('admin_login') }}" class="px-6 py-3 rounded-full bg-white/80 border border-slate-200 hover:bg-white transition font-medium">
+            เข้าหลังบ้าน
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg">
+          <div class="rounded-3xl bg-white/70 border border-white/70 p-4 shadow-soft">
+            <div class="text-2xl font-semibold text-slate-900">Responsive</div>
+            <div class="text-sm text-slate-600 mt-1">มือถือและคอม</div>
+          </div>
+          <div class="rounded-3xl bg-white/70 border border-white/70 p-4 shadow-soft">
+            <div class="text-2xl font-semibold text-slate-900">Pastel</div>
+            <div class="text-sm text-slate-600 mt-1">โทนนุ่มสบายตา</div>
+          </div>
+          <div class="rounded-3xl bg-white/70 border border-white/70 p-4 shadow-soft">
+            <div class="text-2xl font-semibold text-slate-900">Secure</div>
+            <div class="text-sm text-slate-600 mt-1">ล็อกอินหลังบ้าน</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-sky-200/70 via-white/60 to-cyan-100/60 rounded-[2rem] blur-2xl"></div>
+        <div class="relative rounded-[2rem] bg-white/75 border border-white/80 shadow-soft p-6 sm:p-8 backdrop-blur-xl">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-sky-700 font-medium">Customer Lead Form</p>
+              <h2 class="text-2xl font-semibold text-slate-900">บันทึกข้อมูลลูกค้า</h2>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 grid place-items-center text-2xl">🌊</div>
+          </div>
+
+          <div id="form" class="mt-6">
+            <form method="post" action="{{ url_for('create_lead') }}" class="space-y-4">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ-นามสกุล</label>
+                <input name="full_name" required maxlength="120" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="กรอกชื่อ-นามสกุล">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">เบอร์โทรศัพท์</label>
+                  <input name="phone" required maxlength="20" inputmode="tel" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="08x-xxx-xxxx">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">อีเมล</label>
+                  <input type="email" name="email" required maxlength="120" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="name@email.com">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ประเภทลูกค้า</label>
+                <select name="customer_type" required class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300">
+                  <option value="">เลือกประเภทลูกค้า</option>
+                  <option value="สนใจสินค้า">สนใจสินค้า</option>
+                  <option value="สอบถามบริการ">สอบถามบริการ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">หมายเหตุ</label>
+                <textarea name="note" rows="4" maxlength="1000" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+              </div>
+              <button type="submit" class="w-full rounded-2xl bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600 transition shadow-soft">
+                บันทึกข้อมูลลูกค้า
+              </button>
+              <p class="text-xs text-slate-500">ระบบนี้เตรียมไว้สำหรับเก็บลีดจากแอดและใช้งานจริงบนเว็บไซต์</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="rounded-3xl bg-white/70 border border-white/70 p-6 shadow-soft">
+      <h3 class="font-semibold text-lg text-slate-900">โทนสะอาดตา</h3>
+      <p class="mt-2 text-slate-600">ใช้สี pastel และการ์ดที่อ่านง่าย เหมาะกับหน้า landing และพอร์ตโฟลิโอ</p>
+    </div>
+    <div class="rounded-3xl bg-white/70 border border-white/70 p-6 shadow-soft">
+      <h3 class="font-semibold text-lg text-slate-900">หลังบ้านแยกชัดเจน</h3>
+      <p class="mt-2 text-slate-600">ล็อกอินก่อนดูข้อมูลลูกค้า พร้อมตาราง ค้นหา และหน้ารายละเอียด</p>
+    </div>
+    <div class="rounded-3xl bg-white/70 border border-white/70 p-6 shadow-soft">
+      <h3 class="font-semibold text-lg text-slate-900">พร้อมต่อยอดการตลาด</h3>
+      <p class="mt-2 text-slate-600">มีจุดวาง Facebook Pixel และ Google Analytics สำหรับแคมเปญจริง</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

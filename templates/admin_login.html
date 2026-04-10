@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set title = "Admin Login | Sarakham Lead From" %}
+{% block content %}
+<section class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="rounded-[2rem] bg-white/80 border border-white/80 shadow-soft p-8 backdrop-blur-xl">
+    <div class="text-center">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-sky-100 grid place-items-center text-2xl">🔐</div>
+      <h1 class="mt-4 text-2xl font-bold text-slate-900">เข้าสู่ระบบหลังบ้าน</h1>
+      <p class="mt-2 text-slate-600">เฉพาะผู้ดูแลระบบเท่านั้น</p>
+    </div>
+
+    <form method="post" class="mt-8 space-y-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+        <input name="username" autocomplete="username" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="กรอกชื่อผู้ใช้">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+        <input type="password" name="password" autocomplete="current-password" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300" placeholder="กรอกรหัสผ่าน">
+      </div>
+      <button type="submit" class="w-full rounded-2xl bg-sky-500 text-white py-3 font-semibold hover:bg-sky-600 transition shadow-soft">
+        เข้าสู่ระบบ
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
